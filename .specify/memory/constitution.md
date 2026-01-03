@@ -1,55 +1,74 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: None (initial version: 1.0.0)
+- Modified principles: N/A (initial creation)
+- Added sections: All sections
+- Removed sections: None
+- Templates requiring updates:
+  - ✅ plan-template.md (aligned with User-First Execution and Ephemeral Storage)
+  - ✅ spec-template.md (aligned with Spec-Driven Development)
+  - ✅ tasks-template.md (aligned with Modularity & Isolation)
+  - ✅ No command files found to update
+- Follow-up TODOs: None
+-->
+
+# AI-Native Todo Hackathon Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. User-First Execution
+Phase I must run in a browser interface while storing todos in memory (RAM). User experience takes precedence over technical purity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Spec-Driven Development (SDD)
+No feature or code implementation is allowed before spec approval. Specifications must define user value, acceptance criteria, and measurable outcomes before any planning or implementation begins.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Ephemeral Storage Guarantee (Phase I)
+No database or persistent storage dependency in Phase I. Data resets on restart. This constraint is non-negotiable for Phase I to ensure rapid iteration without infrastructure complexity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Modularity & Isolation
+Each phase must live in its own sub-folder. Shared logic goes in `common/`. This ensures phases can be developed, tested, and deployed independently without coupling between phases.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Progressive Scaling
+Begin lightweight, evolve to full-stack, AI, local K8s, and cloud deployments. Each phase builds incrementally on previous work without requiring rewrites.
 
-### [PRINCIPLE_6_NAME]
+### VI. Browser-Only UI (Phase I)
+No terminal-console UI is allowed in Phase I. All user interaction must occur through the browser interface served at `localhost:8000`.
 
+## Phase I Standards
 
-[PRINCIPLE__DESCRIPTION]
+- **Backend**: Python FastAPI using in-memory list storage
+- **Frontend**: Minimal HTML/CSS/JS served by FastAPI
+- **Auto-Launch**: Browser must automatically open at `localhost:8000` when server starts
+- **Documentation**: Each phase must include a `spec.md` file documenting all features
+- **Code Quality**: Code must be readable, independently runnable, and extensible for future phases
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Phase I Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Phase I must:
+  - Open in browser at `localhost:8000`
+  - Store todos only in RAM
+  - Not call or require any database
+  - Reset data when the server restarts
+- Database integration is only allowed starting **Phase II**
+- Shared utilities may be imported via:
+  ```python
+  from common.utils import X
+  ```
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Phase Scope Boundaries
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Phase I**: Browser UI with in-memory storage (current)
+- **Phase II**: Persistent storage (database/files) - not yet specified
+- **Phase III**: AI integration - not yet specified
+- **Phase IV**: Local K8s deployment - not yet specified
+- **Phase V**: Cloud deployment - not yet specified
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes all other project practices
+- Amendments require documentation, approval, and migration plan
+- All feature specifications must reference this constitution for constraints
+- Constitution Check in implementation plans must verify compliance before proceeding
+- Any deviation from Phase I constraints (e.g., database usage) requires explicit ADR approval
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-03 | **Last Amended**: 2026-01-03

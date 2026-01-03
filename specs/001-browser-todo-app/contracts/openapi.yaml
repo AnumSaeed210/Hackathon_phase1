@@ -1,0 +1,231 @@
+openapi: 3.0.3
+info:
+  title: Phase I Todo App API
+  description: REST API for browser-based todo application with in-memory storage
+  version: 1.0.0
+  contact:
+    name: Phase I Browser Todo App
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+
+paths:
+  /:
+    get:
+      summary: Serve main UI
+      description: Returns the HTML/CSS/JS page for the todo application
+      operationId: get_ui
+      responses:
+        '200':
+          description: HTML page returned
+          content:
+            text/html:
+              example: |
+                <!DOCTYPE html>
+                <html>...</html>
+
+  /todos:
+    get:
+      summary: Get all todos
+      description: Returns the complete list of all tasks in creation order
+      operationId: get_todos
+      responses:
+        '200':
+          description: List of all tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+              example:
+                - id: 1
+                  title: "Buy groceries"
+                  done: false
+                - id: 2
+                  title: "Write documentation"
+                  done: true
+
+  /add:
+    post:
+      summary: Create new todo
+      description: Creates a new task with the specified title and adds it to the end of the list
+      operationId: add_todo
+      parameters:
+        - name: task
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 500
+          description: Title of the new task (will be trimmed)
+      responses:
+        '200':
+          description: Task created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+              example:
+                id: 1
+                title: "Buy groceries"
+                done: false
+        '400':
+          description: Invalid input (empty title or exceeds 500 chars)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /update:
+    put:
+      summary: Update task title
+      description: Updates the title of an existing task by ID
+      operationId: update_todo
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: ID of the task to update
+        - name: task
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 500
+          description: New title for the task (will be trimmed)
+      responses:
+        '200':
+          description: Task updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid input (empty title or invalid ID)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /toggle:
+    post:
+      summary: Toggle task completion
+      description: Flips the completion status of a task between complete and incomplete
+      operationId: toggle_todo
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: ID of the task to toggle
+      responses:
+        '200':
+          description: Task toggled successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: Invalid task ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /delete:
+    delete:
+      summary: Delete task
+      description: Removes a task from the list permanently
+      operationId: delete_todo
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          description: ID of the task to delete
+      responses:
+        '200':
+          description: Task deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Task deleted"
+        '400':
+          description: Invalid task ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Task not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Task:
+      type: object
+      required:
+        - id
+        - title
+        - done
+      properties:
+        id:
+          type: integer
+          minimum: 1
+          description: Unique task identifier
+          example: 1
+        title:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Human-readable task title
+          example: "Buy groceries"
+        done:
+          type: boolean
+          description: Task completion status
+          example: false
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Error message
+          example: "Task not found"

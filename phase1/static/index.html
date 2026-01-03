@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase I Todo App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Phase I Todo App</h1>
+        <p class="subtitle">In-memory storage - data resets on restart</p>
+
+        <!-- Add Task Form -->
+        <div class="add-task">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter task title (1-500 chars)..."
+                maxlength="500"
+            />
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <!-- Error Display -->
+        <div id="error" class="error" style="display: none;"></div>
+
+        <!-- Task List -->
+        <div id="taskList" class="task-list">
+            <p class="empty-message">No tasks yet - create one above!</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
